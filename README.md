@@ -17,10 +17,11 @@ Train trên IMDb dataset — **82.6% test accuracy**.
 
 ## Results
 
-| Model              | Train Acc | Test Acc |
-|--------------------|-----------|----------|
-| LSTM               | 92.4%     | 82.6%    |
-| Bidirectional LSTM | 93.0%     | 82.8%    |
+| Model                        | Train Acc | Test Acc |
+|------------------------------|-----------|----------|
+| LSTM                         | 92.4%     | 82.6%    |
+| Bidirectional LSTM           | 93.0%     | 82.8%    |
+| Bidirectional LSTM+Attention | 95.6%     | 82.6%    |
 
 ## How to run
 

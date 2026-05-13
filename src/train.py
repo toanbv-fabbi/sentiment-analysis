@@ -6,7 +6,8 @@ from datasets import load_dataset
 
 from model import SentimentLSTM
 from dataset import SentimentDataset, clean
-device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+device = torch.device("cpu")
+
 print(f"Using device: {device}")
 # Config
 MAX_VOCAB = 10000
@@ -43,6 +44,17 @@ test_loader   = DataLoader(test_dataset,  batch_size=BATCH, shuffle=False)
 
 # Model
 model     = SentimentLSTM(len(vocab), EMBED_DIM, HIDDEN, num_classes=2)
+# model(x_batch)
+#     │
+#     └── nn.Module.__call__(x_batch)
+#             │
+#             └── SentimentLSTM.forward(x_batch)
+#                     │
+#                     ├── embedded = self.dropout(self.embedding(x))
+#                     ├── _, (h_n, _) = self.lstm(embedded)
+#                     ├── h = torch.cat((h_n[-2], h_n[-1]), dim=1)
+#                     └── return self.fc(self.dropout(h))  ← logits
+
 optimizer = torch.optim.Adam(model.parameters(), lr=LR)
 criterion = nn.CrossEntropyLoss()
 

@@ -3,11 +3,13 @@ from model import SentimentLSTM
 from dataset import clean
 
 def predict(text, model, vocab, max_len=200):
+    device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+    model  = model.to(device)
     model.eval()
     tokens = clean(text)
     ids    = [vocab.get(word, 1) for word in tokens[:max_len]]
     ids   += [0] * (max_len - len(ids))
-    x      = torch.tensor(ids).unsqueeze(0)
+    x      = torch.tensor(ids).unsqueeze(0).to(device)
 
     with torch.no_grad():
         logits = model(x)
