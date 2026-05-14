@@ -16,12 +16,12 @@ Train trên IMDb dataset — **82.6% test accuracy**.
 - Training: 20 epochs, Adam optimizer, lr=0.001
 
 ## Results
-
 | Model                        | Train Acc | Test Acc |
 |------------------------------|-----------|----------|
 | LSTM                         | 92.4%     | 82.6%    |
 | Bidirectional LSTM           | 93.0%     | 82.8%    |
 | Bidirectional LSTM+Attention | 95.6%     | 82.6%    |
+| BERT fine-tuned              | 94.6%     | 87.2%    |
 
 ## How to run
 
